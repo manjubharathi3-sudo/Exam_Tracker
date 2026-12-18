@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "";
 
 let dashboardData = {
   kpis: { progress_pct: 0, done: 0, pending: 0, hours_logged: 0, hours_target: 6 },
