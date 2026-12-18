@@ -1,11 +1,17 @@
 from datetime import datetime
-from typing import List, Optional
+from pathlib import Path
 import sqlite3
+from typing import Optional
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-DB_PATH = "smart_exam_journal.db"
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "smart_exam_journal.db"
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
 app = FastAPI(title="Smart Exam Preparation Tracker API", version="2.0.0")
 app.add_middleware(
@@ -257,3 +263,12 @@ def update_meta(payload: MetaUpdate) -> dict:
         conn.commit()
         rows = {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta").fetchall()}
     return rows
+
+
+@app.get("/")
+def serve_index() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR), name="frontend")
