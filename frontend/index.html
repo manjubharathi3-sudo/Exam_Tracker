@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Exam Preparation Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="edition-pill">2026 Edition</span>
+        <h1 class="brand-title">Smart Exam Preparation Tracker</h1>
+        <p class="brand-sub">Plan Your Studies. Track Your Progress. Achieve Your Goals.</p>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="dashboard">Home Dashboard</button>
+        <button class="nav-item" data-view="daily">Daily Planner</button>
+        <button class="nav-item" data-view="weekly">Weekly Planner</button>
+        <button class="nav-item" data-view="subjects">Subject Tracker</button>
+        <button class="nav-item" data-view="calendar">Exam Calendar</button>
+        <button class="nav-item" data-view="goals">Goal Tracker</button>
+        <button class="nav-item" data-view="habits">Habit Tracker</button>
+        <button class="nav-item" data-view="notes">Notes &amp; Journal</button>
+        <button class="nav-item" data-view="report">Progress Report</button>
+        <button class="nav-item" data-view="mcq">MCQ Practice</button>
+      </nav>
+
+      <blockquote class="sidebar-quote">
+        “Small daily pages build effortless exam confidence.”
+      </blockquote>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="date-label" id="today-date">FRIDAY, DECEMBER 18, 2026</div>
+          <h2 class="welcome-title">Welcome back to your study journal</h2>
+          <p class="welcome-sub">Plan Your Studies. Track Your Progress. Achieve Your Goals.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-primary" id="open-task-modal">+ Add Study Task</button>
+          <button class="btn-secondary" data-jump-view="calendar">Exam Calendar</button>
+        </div>
+      </header>
+
+      <div class="status-banner hidden" id="status-banner"></div>
+
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <div class="kpi-head"><span>Daily Study Progress</span><span>◎</span></div>
+            <div class="kpi-value"><strong id="kpi-progress">0%</strong> <small>today</small></div>
+            <div class="progress-track"><div class="progress-fill" id="kpi-progress-bar" style="width:0%"></div></div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-head"><span>Tasks Summary</span><span>◔</span></div>
+            <div class="kpi-value">
+              <strong id="kpi-done">0</strong> <small>done</small>
+              <strong id="kpi-pending" class="muted-num">0</strong> <small>pending</small>
+            </div>
+            <div class="kpi-foot">Synced with FastAPI</div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-head"><span>Study Hours Summary</span><span>◷</span></div>
+            <div class="kpi-value"><strong id="kpi-hours">0.0</strong> <small>/ <span id="kpi-target">6.0</span> hrs total</small></div>
+            <button class="link-btn" id="log-half-hour">Log study hours →</button>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-head"><span>Next Exam Countdown</span><span>◴</span></div>
+            <div class="countdown-text" id="next-exam-countdown">--d --h --m --s</div>
+            <div class="kpi-foot" id="next-exam-name">No exams scheduled</div>
+            <button class="link-btn" data-jump-view="calendar">View exam schedule →</button>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="card panel">
+            <div class="panel-head">
+              <div>
+                <h3>Today's Study Plan</h3>
+                <p>Check off sessions as you complete them.</p>
+              </div>
+              <button class="pill-link" data-jump-view="daily">Full Schedule</button>
+            </div>
+            <div id="study-plan-list" class="task-list"></div>
+          </section>
+
+          <div class="right-stack">
+            <section class="card panel">
+              <div class="panel-head">
+                <h3>Upcoming Exams</h3>
+                <button class="pill-link" data-jump-view="calendar">Manage</button>
+              </div>
+              <div id="upcoming-exams-list" class="exam-list"></div>
+            </section>
+
+            <section class="card panel">
+              <div class="panel-head">
+                <h3>Today's Study Habits</h3>
+                <button class="pill-link" data-jump-view="habits">Weekly Grid</button>
+              </div>
+              <div id="habits-list" class="habit-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar -->
+      <section id="view-calendar" class="view card panel">
+        <div class="panel-head">
+          <h3>Exam Calendar &amp; Countdowns</h3>
+          <form id="exam-form" class="inline-form">
+            <input type="text" id="exam-title" placeholder="Exam title" required />
+            <input type="datetime-local" id="exam-date" required />
+            <button type="submit" class="btn-primary">Add Exam</button>
+          </form>
+        </div>
+        <div id="calendar-exams-list" class="exam-list"></div>
+      </section>
+
+      <!-- Notes -->
+      <section id="view-notes" class="view card panel">
+        <h3>Notes &amp; Journal</h3>
+        <textarea id="journal-notes" class="journal-box" rows="10" placeholder="Write revision notes, formulas, or exam reflections..."></textarea>
+        <div class="topbar-actions" style="margin-top:12px">
+          <button class="btn-primary" id="save-notes">Save to Backend</button>
+          <span class="kpi-foot" id="notes-status"></span>
+        </div>
+      </section>
+
+      <!-- MCQ Practice -->
+      <section id="view-mcq" class="view card panel">
+        <h3>Quick MCQ Practice</h3>
+        <p class="welcome-sub">Test recall and log +0.5h when you finish a set.</p>
+        <div id="mcq-container" style="margin-top:12px"></div>
+      </section>
+
+      <!-- Generic Planner / Report Views -->
+      <section id="view-generic" class="view card panel">
+        <h3 id="generic-title">Section</h3>
+        <div id="generic-body" class="task-list" style="margin-top:12px"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-backdrop hidden" id="task-modal">
+    <div class="modal card">
+      <div class="panel-head">
+        <h3>Add Study Task</h3>
+        <button class="icon-btn" id="close-task-modal">✕</button>
+      </div>
+      <form id="task-form" class="stack-form">
+        <input type="text" id="task-title" placeholder="Task title" required />
+        <input type="text" id="task-subject" placeholder="Subject" required />
+        <input type="text" id="task-time" placeholder="Time (e.g., 05:30 PM)" value="05:30 PM" required />
+        <input type="number" id="task-hours" step="0.5" min="0.5" value="1.0" required />
+        <button type="submit" class="btn-primary">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
